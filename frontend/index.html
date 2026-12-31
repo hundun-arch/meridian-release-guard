@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian Release Guard — Multi-Agent ADK Console</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">MRG</div>
+      <div>
+        <h1>Meridian Release Guard</h1>
+        <p class="subtitle">Google ADK Multi-Agent SRE Governance &amp; HITL Rollback Platform</p>
+      </div>
+    </div>
+    <div class="header-pills">
+      <span class="pill pill-info">ADK Parallel + Loop + Sequential</span>
+      <span class="pill pill-ok" id="health-pill">Checking health...</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls-panel">
+      <h2>Release Assessment Trigger</h2>
+      <form id="assess-form" class="form-grid">
+        <label>
+          <span>Service Name</span>
+          <select id="service-select">
+            <option value="checkout-api" selected>checkout-api (v4.12.0 — Critical Canary)</option>
+            <option value="payment-router">payment-router (v3.5.0-rc1 — Degraded)</option>
+            <option value="inventory-ledger">inventory-ledger (v2.8.1 — Healthy)</option>
+            <option value="search-indexer">search-indexer (v1.19.2 — Healthy)</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Release Version</span>
+          <input id="version-input" type="text" value="v4.12.0" required>
+        </label>
+
+        <label>
+          <span>Change Ticket</span>
+          <input id="ticket-input" type="text" value="CHG-20418" required>
+        </label>
+
+        <label>
+          <span>Canary Traffic %</span>
+          <input id="canary-input" type="number" min="1" max="100" value="10" required>
+        </label>
+
+        <label class="checkbox-row">
+          <input id="sbom-check" type="checkbox" checked>
+          <span>Signed SBOM Provenance Verified</span>
+        </label>
+
+        <label class="full-width">
+          <span>SRE Prompt</span>
+          <textarea id="prompt-input" rows="3" required>Evaluate canary release readiness for checkout-api v4.12.0, check error-budget burn rate, verify compliance, and prepare a governed rollback if critical.</textarea>
+        </label>
+
+        <div class="btn-row full-width">
+          <button type="submit" class="btn btn-primary" id="run-btn">Run Release Assessment</button>
+          <button type="button" class="btn btn-secondary" id="pii-test-btn">Test PII Scrubbing</button>
+          <button type="button" class="btn btn-warn" id="inject-test-btn">Test Prompt Guardrail</button>
+        </div>
+      </form>
+
+      <div class="card result-card" id="result-card">
+        <div class="result-header">
+          <h3>Governance Verdict</h3>
+          <span class="badge badge-neutral" id="decision-badge">READY</span>
+        </div>
+        <div class="meta-row" id="routing-meta"></div>
+        <pre class="brief-output" id="brief-output">Run an assessment to inspect live multi-agent diagnostics, self-evaluation score, and HITL gates.</pre>
+      </div>
+
+      <div class="card hitl-card hidden" id="hitl-card">
+        <div class="result-header">
+          <h3>Human-in-the-Loop (HITL) Approval Required</h3>
+          <span class="badge badge-critical" id="hitl-id-badge">PENDING</span>
+        </div>
+        <p id="hitl-summary"></p>
+        <pre class="code-box" id="hitl-args"></pre>
+        <div class="btn-row">
+          <button type="button" class="btn btn-danger" id="approve-btn">Approve &amp; Execute Action</button>
+          <button type="button" class="btn btn-secondary" id="reject-btn">Reject Action</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel telemetry-panel">
+      <div class="metrics-strip">
+        <div class="metric-tile">
+          <span class="metric-label">Canary Error Rate</span>
+          <strong id="m-error">—</strong>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Canary P99 Latency</span>
+          <strong id="m-latency">—</strong>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Burn Multiplier</span>
+          <strong id="m-burn">—</strong>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Self-Eval Score</span>
+          <strong id="m-eval">—</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Intent vs. Outcome Tool Audit Log</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Tool</th>
+                <th>Status</th>
+                <th>Latency</th>
+                <th>Match</th>
+              </tr>
+            </thead>
+            <tbody id="intent-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>OpenTelemetry Distributed Traces</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Span Name</th>
+                <th>Trace ID</th>
+                <th>Duration (ms)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="spans-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Async Persistent Memory (SQLite FTS5 — PII Scrubbed)</h3>
+        <ul class="memory-list" id="memory-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

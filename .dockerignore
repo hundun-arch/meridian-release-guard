@@ -1,0 +1,15 @@
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+data/
+.env
+.env.*
+*.db
+*.sqlite*
+evals/latest_report.*
+infra/terraform/.terraform/
+*.tfstate*
