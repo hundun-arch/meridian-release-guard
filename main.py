@@ -504,6 +504,7 @@ async def index() -> FileResponse:
     return FileResponse(FRONTEND_DIR / "index.html")
 
 
+@web_app.get("/api/health")
 @web_app.get("/healthz")
 async def healthz() -> dict[str, Any]:
     """Health check endpoint for Cloud Run & local probes."""

@@ -1,0 +1,7 @@
+# Example Terraform variable values (copy to terraform.tfvars locally; never commit real secrets)
+project_id      = "your-gcp-project-id"
+region          = "us-central1"
+service_name    = "meridian-release-guard"
+container_image = "us-central1-docker.pkg.dev/your-gcp-project-id/meridian-release-guard-containers/meridian-release-guard:latest"
+model_fast      = "gemini-2.5-flash"
+model_reasoning = "gemini-2.5-pro"

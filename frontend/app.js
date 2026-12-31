@@ -48,7 +48,7 @@
 
   async function refreshHealth() {
     try {
-      const res = await fetch("/healthz");
+      const res = await fetch("/api/health");
       const data = await res.json();
       healthPill.textContent = "Healthy · Backend: " + data.storage_backend;
     } catch {

@@ -49,8 +49,8 @@ elif [[ "$TARGET" == "cloud-run" ]]; then
   echo "[2/3] Building container image and applying Terraform IaC for Cloud Run..."
   IMAGE_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${SERVICE_NAME}-containers/${SERVICE_NAME}:latest"
   gcloud builds submit --project "$PROJECT_ID" --tag "$IMAGE_URI" .
-  terraform -chdir=infra/terraform init
-  terraform -chdir=infra/terraform apply -auto-approve \
+  terraform -chdir=terraform init
+  terraform -chdir=terraform apply -auto-approve \
     -var="project_id=${PROJECT_ID}" \
     -var="region=${REGION}" \
     -var="container_image=${IMAGE_URI}"

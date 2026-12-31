@@ -72,7 +72,7 @@ flowchart TD
 | | Distributed Tracing | OpenTelemetry `TracerProvider`, custom `traced_span` spans, `InMemorySpanCollector`, and optional `CloudTraceSpanExporter` |
 | | PII Redaction | `PiiScrubber` supporting Google Cloud Sensitive Data Protection (`google-cloud-dlp`) + deterministic regex fallback across logs, responses, and memory |
 | **5. Infrastructure & CI/CD** | Automated Evaluation Suites | ADK-compatible [`evals/golden_dataset.evalset.json`](evals/golden_dataset.evalset.json), [`evals/run_evals.py`](evals/run_evals.py), `pytest` suite, and [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
-| | Infrastructure as Code | Complete Terraform modules in [`infra/terraform/`](infra/terraform/), [`Dockerfile`](Dockerfile), [`agents-cli-manifest.yaml`](agents-cli-manifest.yaml), and [`scripts/deploy.sh`](scripts/deploy.sh) |
+| | Infrastructure as Code | Complete Terraform modules in [`terraform/`](terraform/) (`main.tf`, `iam.tf`, `secrets.tf`, `observability.tf`, `variables.tf`, `outputs.tf`, `terraform.tfvars.example`), [`Dockerfile`](Dockerfile), [`agents-cli-manifest.yaml`](agents-cli-manifest.yaml), and [`scripts/deploy.sh`](scripts/deploy.sh) |
 | | Secure Secret Management | `SecretManagerClient` (Google Cloud Secret Manager + env fallback), zero hardcoded keys, `.gitignore` rules, and [`scripts/check_public_hygiene.py`](scripts/check_public_hygiene.py) |
 
 ---

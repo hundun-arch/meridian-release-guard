@@ -50,9 +50,9 @@ jobs:
           terraform_version: "1.9.8"
 
       - name: Terraform Format Check
-        run: terraform -chdir=infra/terraform fmt -check -recursive
+        run: terraform -chdir=terraform fmt -check -recursive
 
       - name: Terraform Init & Validate
         run: |
-          terraform -chdir=infra/terraform init -backend=false
-          terraform -chdir=infra/terraform validate
+          terraform -chdir=terraform init -backend=false
+          terraform -chdir=terraform validate

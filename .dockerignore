@@ -11,5 +11,5 @@ data/
 *.db
 *.sqlite*
 evals/latest_report.*
-infra/terraform/.terraform/
+terraform/.terraform/
 *.tfstate*
