@@ -1,4 +1,5 @@
 .git/
+.github/
 .venv/
 venv/
 __pycache__/
@@ -10,6 +11,12 @@ data/
 .env.*
 *.db
 *.sqlite*
-evals/latest_report.*
-terraform/.terraform/
+evals/
+tests/
+terraform/
 *.tfstate*
+*.md
+.pre-commit-config.yaml
+.editorconfig
+.gitattributes
+Makefile

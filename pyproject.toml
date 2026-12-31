@@ -4,7 +4,29 @@ version = "1.0.0"
 description = "Enterprise Release Readiness, Canary Health & Governed Rollback Multi-Agent System built on Google ADK."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Apache-2.0" }
+license = { file = "LICENSE" }
+authors = [{ name = "Meridian Release Guard Contributors" }]
+keywords = [
+    "google-adk",
+    "multi-agent",
+    "agentops",
+    "mcp",
+    "a2a",
+    "sre",
+    "release-engineering",
+    "human-in-the-loop",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: System :: Monitoring",
+]
 dependencies = [
     "google-adk>=2.8.0",
     "pydantic>=2.10.0",
@@ -28,7 +50,14 @@ dev = [
     "pytest>=8.3.0",
     "pytest-asyncio>=0.24.0",
     "ruff>=0.8.0",
+    "pre-commit>=4.0.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/hundun-arch/meridian-release-guard"
+Repository = "https://github.com/hundun-arch/meridian-release-guard"
+Issues = "https://github.com/hundun-arch/meridian-release-guard/issues"
+Changelog = "https://github.com/hundun-arch/meridian-release-guard/blob/main/CHANGELOG.md"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,8 +1,13 @@
 # Meridian Release Guard
 
+[![CI](https://github.com/hundun-arch/meridian-release-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/hundun-arch/meridian-release-guard/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![Google ADK](https://img.shields.io/badge/Google%20ADK-Multi--Agent-4285F4.svg)](https://google.github.io/adk-docs/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
+
 **Production-Grade Multi-Agent Release Readiness, Canary Health & HITL Rollback Governance Platform built with Google ADK.**
 
-> **Synthetic Reference Project:** All microservices (`checkout-api`, `payment-router`, `inventory-ledger`, `search-indexer`), metrics, runbooks, and change tickets in this repository are 100% synthetic. Zero real customer data, internal links, or credentials exist anywhere in this codebase.
+> **Synthetic Reference Project:** All microservices (`checkout-api`, `payment-router`, `inventory-ledger`, `search-indexer`), metrics, runbooks, and change tickets in this repository are 100% synthetic. Zero real customer data, personal information, or credentials exist anywhere in this codebase.
 
 ---
 
@@ -51,6 +56,27 @@ flowchart TD
 
 ---
 
+## Repository Structure
+
+```text
+meridian-release-guard/
+├── agent/                        # Root ADK package (agents, tools, schemas, memory, guardrails, OTel, A2A)
+├── mcp_server/                   # Standalone stdio Model Context Protocol (MCP) server
+├── frontend/                     # Hardened vanilla JS + CSS interactive SRE Web UI
+├── evals/                        # Golden dataset (.evalset.json, cases.json) & automated evaluation harness
+├── terraform/                    # Production IaC (Cloud Run, least-privilege IAM, Secret Manager, Alerts)
+├── scripts/                      # Deployment helper (Agents CLI / ADK / Terraform) & public hygiene scanner
+├── tests/                        # Comprehensive pytest unit & integration suite (22 tests)
+├── .github/                      # CI workflow, Dependabot, CODEOWNERS, Issue & PR templates
+├── main.py                       # FastAPI BFF, ADK Runner, A2A Card & CLI entrypoint
+├── agents-cli-manifest.yaml      # Google Agents CLI deployment manifest
+├── Dockerfile                    # Non-root production container image
+├── Makefile                      # Developer workflow shortcuts (`make check`, `make serve`)
+└── LICENSE / SECURITY.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md / CHANGELOG.md
+```
+
+---
+
 ## Engineering & AgentOps Design Matrix
 
 | Pillar | Capability | Implementation |
@@ -81,18 +107,14 @@ flowchart TD
 
 ```bash
 # 1. Create virtual environment and install dependencies
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+make setup
 
-# 2. Run unit tests, golden evaluation suite, and public hygiene audit
-pytest -v
-python evals/run_evals.py --mode deterministic --fail-under 95
-python scripts/check_public_hygiene.py
+# 2. Run lint, public hygiene audit, unit tests, and golden evaluation suite
+make check
 
 # 3. Launch the interactive Web UI & FastAPI server (binds safely to 127.0.0.1)
-python main.py serve --host 127.0.0.1 --port 8080
-# Open http://127.0.0.1:8080  |  A2A Card: http://127.0.0.1:8080/.well-known/agent.json
+make serve
+# Open http://127.0.0.1:8080  |  Health: /api/health  |  A2A Card: /.well-known/agent.json
 ```
 
 ### Live Vertex AI / ADK CLI Execution
@@ -102,13 +124,13 @@ cp .env.example .env
 # Edit .env with your own GOOGLE_CLOUD_PROJECT and GOOGLE_CLOUD_LOCATION=global
 
 # Launch ADK built-in developer UI
-adk web .
+make adk-web
 
-# Or run ADK evaluation directly against the golden evalset
+# Run ADK evaluation directly against the golden evalset
 adk eval agent evals/golden_dataset.evalset.json --config_file_path evals/eval_config.json
 
-# Or run the standalone MCP stdio server
-python mcp_server/release_tools_mcp.py
+# Run the standalone MCP stdio server
+make mcp
 ```
 
 ---
@@ -125,6 +147,9 @@ python mcp_server/release_tools_mcp.py
 
 ---
 
-## License
+## Community, Security & License
 
-Apache License 2.0
+- **Contributing**: See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+- **Security**: Report vulnerabilities privately per [SECURITY.md](SECURITY.md).
+- **Changelog**: Track releases in [CHANGELOG.md](CHANGELOG.md).
+- **License**: Distributed under the [Apache License 2.0](LICENSE).
